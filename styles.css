@@ -1,0 +1,116 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    width: 92%;
+    max-width: 75rem;
+    background-image: url('img/fondo4.jpg');
+    margin: 0 auto;
+    background-color: #F3E4D8;
+    color: #202020;
+}
+
+header{
+    font-size: clamp(1.5rem, 2rem, 3.5rem);
+    text-align: center;
+    color: #4A2D1C
+}
+
+#contenedor{
+    display: grid;
+    background-image: url('img/fondo4.jpg');
+    justify-content: center;
+    margin: 1.25rem;
+    grid-gap: 1.25rem;
+}
+
+#foto-plato,
+#datos-clave,
+#ingredientes,
+#pasos{
+    border-top: 2px dotted rgb(192, 138, 117);
+    background-color: #FFFAF4;
+    border-radius: 20px;
+    padding: 1.25rem;
+    line-height: 1.5em;
+    
+    ol, ul {
+        max-width: 70ch;
+        margin-left: 1.25rem;
+    }
+}
+h2{
+    text-align: center;
+    margin-bottom: 0.62rem;
+    color: #4A2D1C;
+}
+#foto-plato{  
+        text-align: center;
+    img{
+
+        height: auto;
+        border-radius: 20px;
+    }
+}
+
+footer{
+    background-color: #FFFAF4;
+    border-radius: 20px;
+    padding: 0.62rem;
+    text-align: center;
+}
+
+
+
+@media (min-width: 600px) and (max-width: 959px){
+    #contenedor{
+        grid-template-columns: repeat(4, 1fr);
+
+    }
+    #foto-plato,
+    #datos-clave,
+    #ingredientes,
+    #pasos{
+        width: fit-content;
+        height: fit-content;
+    }
+    
+}
+@media (width >= 960px){
+    #contenedor{
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "a a"
+            "b b"
+            "c d";
+    }
+    #foto-plato,
+    #datos-clave,
+    #ingredientes,
+    #pasos{
+        width: auto;
+        height: auto;
+        ul, ol {
+            max-width: 70ch;
+        }
+    }
+    #foto-plato{
+        text-align: center;
+        grid-area: a;
+        img{     
+            width: 300px;
+        }
+    }
+    #datos-clave{
+        grid-area: b;
+    }
+    #ingredientes{
+        grid-area: c;
+    }
+    #pasos{
+        grid-area: d;
+    }
+}
